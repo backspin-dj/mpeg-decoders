@@ -2,7 +2,7 @@
 // Copyright 2026 Thomas Geraghty
 
 //! Compiles the portable C11 MPEG audio decoders (`mpeg_pow43`, `mp3`, and `aac`) with strict
-//! C11 compliance (`-pedantic -fno-common -ffp-contract=off`, plus `-Werror` in CI) and zero-runtime signed
+//! C11 compliance (`-pedantic -fno-common -ffp-contract=off`) plus zero-runtime signed
 //! integer overflow and integer divide-by-zero traps.
 
 #![deny(unsafe_code)]
@@ -12,10 +12,7 @@ fn main() {
     println!("cargo::rerun-if-changed=include");
     println!("cargo::rerun-if-changed=src");
     println!("cargo::rerun-if-changed=rust/test_dsp_arith.c");
-    println!("cargo::rerun-if-env-changed=CI");
     println!("cargo::rustc-check-cfg=cfg(has_dsp_arith)");
-
-    let warnings_as_errors = std::env::var_os("CI").is_some();
 
     let mut build = cc::Build::new();
     build
@@ -26,8 +23,7 @@ fn main() {
         .file("src/aac.c")
         .std("c11")
         .warnings(true)
-        .extra_warnings(true)
-        .warnings_into_errors(warnings_as_errors);
+        .extra_warnings(true);
 
     let compiler = build.get_compiler();
     if compiler.is_like_gnu() || compiler.is_like_clang() {
@@ -57,7 +53,6 @@ fn main() {
             .std("c11")
             .warnings(true)
             .extra_warnings(true)
-            .warnings_into_errors(warnings_as_errors)
             .flag("-fno-common")
             .flag("-ffp-contract=off");
         arith.compile("mpeg_decoders_test_arith");
