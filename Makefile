@@ -40,23 +40,23 @@ $(BUILD_DIR)/%.o: src/%.c $(wildcard include/*.h) src/mp3_tables.h src/aac_table
 $(LIB_ARCHIVE): $(LIB_OBJS)
 	$(AR) rcs $@ $(LIB_OBJS)
 
-$(TEST_BIN): tests/test_c_api.c tests/test_fixtures.h $(LIB_ARCHIVE) | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $(STRICT_CFLAGS) -Iinclude -Itests tests/test_c_api.c $(LIB_ARCHIVE) -lm -o $@
+$(TEST_BIN): tests/c/test_c_api.c tests/fixtures/test_fixtures.h $(LIB_ARCHIVE) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(STRICT_CFLAGS) -Iinclude -Itests/fixtures tests/c/test_c_api.c $(LIB_ARCHIVE) -lm -o $@
 
 test: $(TEST_BIN)
 	$(TEST_BIN)
 
-$(EXAMPLE_BIN): examples/decode_frame.c tests/test_fixtures.h $(LIB_ARCHIVE) | $(BUILD_DIR)
-	$(CC) $(CFLAGS) $(STRICT_CFLAGS) -Iinclude -Itests examples/decode_frame.c $(LIB_ARCHIVE) -o $@
+$(EXAMPLE_BIN): examples/decode_frame.c tests/fixtures/test_fixtures.h $(LIB_ARCHIVE) | $(BUILD_DIR)
+	$(CC) $(CFLAGS) $(STRICT_CFLAGS) -Iinclude -Itests/fixtures examples/decode_frame.c $(LIB_ARCHIVE) -o $@
 
 example: $(EXAMPLE_BIN)
 	$(EXAMPLE_BIN)
 
-$(FUZZ_MP3_BIN): fuzz/fuzz_mp3.c fuzz/fuzz_common.h tests/test_fixtures.h src/mpeg_pow43.c src/mp3.c | $(BUILD_DIR)
-	$(FUZZ_CC) $(FUZZ_CFLAGS) -Iinclude -Isrc -Itests fuzz/fuzz_mp3.c src/mpeg_pow43.c src/mp3.c -o $@
+$(FUZZ_MP3_BIN): tests/fuzz/fuzz_mp3.c tests/fuzz/fuzz_common.h tests/fixtures/test_fixtures.h src/mpeg_pow43.c src/mp3.c | $(BUILD_DIR)
+	$(FUZZ_CC) $(FUZZ_CFLAGS) -Iinclude -Isrc -Itests/fixtures tests/fuzz/fuzz_mp3.c src/mpeg_pow43.c src/mp3.c -o $@
 
-$(FUZZ_AAC_BIN): fuzz/fuzz_aac.c fuzz/fuzz_common.h tests/test_fixtures.h src/mpeg_pow43.c src/aac.c | $(BUILD_DIR)
-	$(FUZZ_CC) $(FUZZ_CFLAGS) -Iinclude -Isrc -Itests fuzz/fuzz_aac.c src/mpeg_pow43.c src/aac.c -o $@
+$(FUZZ_AAC_BIN): tests/fuzz/fuzz_aac.c tests/fuzz/fuzz_common.h tests/fixtures/test_fixtures.h src/mpeg_pow43.c src/aac.c | $(BUILD_DIR)
+	$(FUZZ_CC) $(FUZZ_CFLAGS) -Iinclude -Isrc -Itests/fixtures tests/fuzz/fuzz_aac.c src/mpeg_pow43.c src/aac.c -o $@
 
 fuzz: $(FUZZ_MP3_BIN) $(FUZZ_AAC_BIN)
 	$(FUZZ_MP3_BIN) $(FUZZ_ITERS)

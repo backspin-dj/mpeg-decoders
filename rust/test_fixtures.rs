@@ -1,17 +1,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // Copyright 2026 Thomas Geraghty
 
-//! Shared offline audio test fixtures parsed directly from `tests/test_fixtures.h`, keeping a
+//! Shared offline audio test fixtures parsed directly from `tests/fixtures/test_fixtures.h`, keeping a
 //! single zero-duplication source of truth for both C11 and Rust tests.
 
-const FIXTURES_HEADER: &str = include_str!("../tests/test_fixtures.h");
+const FIXTURES_HEADER: &str = include_str!("../tests/fixtures/test_fixtures.h");
 
-/// Parses a `static const uint8_t <name>[...] = { 0x.., ... };` array from `tests/test_fixtures.h`.
+/// Parses a `static const uint8_t <name>[...] = { 0x.., ... };` array from `tests/fixtures/test_fixtures.h`.
 pub fn load_fixture(name: &str) -> Vec<u8> {
     let needle = format!("static const uint8_t {name}[");
     let start = FIXTURES_HEADER
         .find(&needle)
-        .unwrap_or_else(|| panic!("fixture `{name}` not found in tests/test_fixtures.h"));
+        .unwrap_or_else(|| panic!("fixture `{name}` not found in tests/fixtures/test_fixtures.h"));
     let rest = &FIXTURES_HEADER[start..];
     let brace_open = rest
         .find('{')

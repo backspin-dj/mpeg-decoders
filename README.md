@@ -166,7 +166,7 @@ cargo fmt --check
 
 ### ASan + UBSan Fuzzing
 
-Both [fuzz/fuzz_mp3.c](fuzz/fuzz_mp3.c) and [fuzz/fuzz_aac.c](fuzz/fuzz_aac.c) implement `LLVMFuzzerTestOneInput` (for libFuzzer) and a standalone mutational fuzzer (`-DFUZZ_STANDALONE`) that allocates exact-length heap buffers so ASan catches any 1-byte over-read:
+Both [tests/fuzz/fuzz_mp3.c](tests/fuzz/fuzz_mp3.c) and [tests/fuzz/fuzz_aac.c](tests/fuzz/fuzz_aac.c) implement `LLVMFuzzerTestOneInput` (for libFuzzer) and a standalone mutational fuzzer (`-DFUZZ_STANDALONE`) that allocates exact-length heap buffers so ASan catches any 1-byte over-read:
 
 ```sh
 # Standalone ASan + UBSan mutational fuzzer (500,000 iterations each)
@@ -174,7 +174,7 @@ make FUZZ_CC=clang FUZZ_ITERS=500000 fuzz
 
 # Or with libFuzzer directly
 clang -O2 -g -std=c11 -fsanitize=fuzzer,address,undefined -Iinclude -Isrc \
-    fuzz/fuzz_mp3.c src/mpeg_pow43.c src/mp3.c -o fuzz_mp3_lf
+    tests/fuzz/fuzz_mp3.c src/mpeg_pow43.c src/mp3.c -o fuzz_mp3_lf
 ./fuzz_mp3_lf -max_total_time=60
 ```
 

@@ -16,7 +16,7 @@ include = [
     "include/**/*",
     "src/**/*",
     "rust/**/*",
-    "tests/test_fixtures.h",
+    "tests/fixtures/test_fixtures.h",
     "build.rs",
     "LICENSE",
     "NOTICE",

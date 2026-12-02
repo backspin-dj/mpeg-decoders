@@ -100,8 +100,8 @@ jobs:
 
       - name: Verify libFuzzer entry points compile cleanly
         run: |
-          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c fuzz/fuzz_mp3.c -o build-fuzz/fuzz_mp3_lf.o
-          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c fuzz/fuzz_aac.c -o build-fuzz/fuzz_aac_lf.o
+          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c tests/fuzz/fuzz_mp3.c -o build-fuzz/fuzz_mp3_lf.o
+          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c tests/fuzz/fuzz_aac.c -o build-fuzz/fuzz_aac_lf.o
 
   tables:
     name: Verify Generated Tables
