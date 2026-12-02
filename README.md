@@ -1,5 +1,10 @@
 # mpeg-decoders
 
+[![Crates.io](https://img.shields.io/crates/v/backspin-mpeg-decoders.svg)](https://crates.io/crates/backspin-mpeg-decoders)
+[![Docs.rs](https://docs.rs/backspin-mpeg-decoders/badge.svg)](https://docs.rs/backspin-mpeg-decoders)
+[![CI](https://github.com/backspin-dj/mpeg-decoders/actions/workflows/ci.yml/badge.svg)](https://github.com/backspin-dj/mpeg-decoders/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+
 Zero-allocation, strict C11 **MP3** (MPEG-1/2/2.5 Layer III) and **AAC-LC** audio decoders with safe Rust bindings, built for embedded, real-time, and desktop audio pipelines (ARM, x86-64, RISC-V, MCUs with FPU, DSPs, and WebAssembly).
 
 ## Key Properties

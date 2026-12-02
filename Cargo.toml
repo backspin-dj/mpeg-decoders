@@ -5,6 +5,7 @@
 name = "backspin-mpeg-decoders"
 version = "0.1.0"
 edition = "2024"
+rust-version = "1.85"
 license = "Apache-2.0"
 description = "Zero-allocation, strict C11 MP3 (MPEG-1/2/2.5 Layer III) and AAC-LC audio decoders with safe Rust bindings."
 repository = "https://github.com/backspin-dj/mpeg-decoders"

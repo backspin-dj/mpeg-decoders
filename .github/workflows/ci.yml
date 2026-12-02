@@ -78,6 +78,9 @@ jobs:
           RUSTDOCFLAGS: -D warnings
         run: cargo doc --no-deps
 
+      - name: Package check
+        run: cargo package --locked
+
   fuzz:
     name: ASan + UBSan Fuzz Smoke (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
