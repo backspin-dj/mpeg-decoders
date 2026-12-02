@@ -1,0 +1,41 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Thomas Geraghty
+
+[package]
+name = "backspin-mpeg-decoders"
+version = "0.1.0"
+edition = "2024"
+license = "Apache-2.0"
+description = "Zero-allocation, strict C11 MP3 (MPEG-1/2/2.5 Layer III) and AAC-LC audio decoders with safe Rust bindings."
+repository = "https://github.com/backspin-dj/mpeg-decoders"
+readme = "README.md"
+keywords = ["mp3", "aac", "audio", "decoder", "dsp"]
+categories = ["multimedia::audio", "multimedia::encoding", "embedded"]
+include = [
+    "include/**/*",
+    "src/**/*",
+    "rust/**/*",
+    "tests/test_fixtures.h",
+    "build.rs",
+    "LICENSE",
+    "NOTICE",
+    "README.md",
+]
+
+[lib]
+path = "rust/lib.rs"
+
+[build-dependencies]
+cc = "1.5.1"
+
+[lints.clippy]
+too_many_arguments = "warn"
+fn_params_excessive_bools = "warn"
+undocumented_unsafe_blocks = "warn"
+missing_safety_doc = "warn"
+wildcard_enum_match_arm = "warn"
+pub_use = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+self_named_module_files = "warn"
+unreadable_literal = "warn"

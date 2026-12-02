@@ -1,0 +1,9 @@
+mpeg-decoders
+Copyright 2026 Thomas Geraghty
+
+Originally developed as part of the Backspin project (https://github.com/backspin-dj).
+
+This product includes software developed by Thomas Geraghty under the Apache License, Version 2.0.
+
+The MPEG Layer III (MP3) decoder (src/mp3.c, include/mp3.h, src/mp3_tables.h) is derived from
+lieff/minimp3 (commit ea99364), dedicated to the public domain under CC0 1.0 Universal.

@@ -1,0 +1,25 @@
+# C11 / TI C674x code formatting rules for mpeg-decoders.
+BasedOnStyle: LLVM
+IndentWidth: 4
+ColumnLimit: 120
+BreakBeforeBraces: Linux
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+AlignAfterOpenBracket: Align
+AlignOperands: Align
+AlignTrailingComments: false
+BinPackArguments: true
+BinPackParameters: true
+BreakBeforeBinaryOperators: NonAssignment
+PointerAlignment: Right
+SortIncludes: Never
+ReflowComments: false
+IndentCaseLabels: false
+SpaceAfterCStyleCast: false
+MaxEmptyLinesToKeep: 1
+StatementAttributeLikeMacros: []
+StatementMacros: [MPEG_CODE_SECTION, MPEG_CONST_SECTION, MPEG_ALWAYS_INLINE, MPEG_NOINLINE, MPEG_INTERRUPTIBLE, MPEG_MUST_ITERATE, MPEG_UNROLL]
+IndentPPDirectives: None

@@ -1,0 +1,112 @@
+# SPDX-License-Identifier: Apache-2.0
+# Copyright 2026 Thomas Geraghty
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  c11:
+    name: C11 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: CMake build and test (default full-scale pcm24)
+        run: |
+          cmake -S . -B build-cmake -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-cmake
+          ctest --test-dir build-cmake --output-on-failure
+          ./build-cmake/decode_frame
+
+      - name: CMake build and test (6 dB headroom pcm24)
+        run: |
+          cmake -S . -B build-cmake-h1 -DCMAKE_BUILD_TYPE=Release -DMPEG_DECODERS_PCM24_HEADROOM_SHIFT=1
+          cmake --build build-cmake-h1
+          ctest --test-dir build-cmake-h1 --output-on-failure
+
+      - name: Makefile build, test, and example
+        run: |
+          make BUILD_DIR=build-make test example
+
+      - name: Verify C++17 header compatibility
+        run: |
+          c++ -std=c++17 -Wall -Wextra -Wpedantic -Werror -Iinclude -fsyntax-only -x c++ - <<'EOF'
+          #include "mpeg_platform.h"
+          #include "mpeg_pow43.h"
+          #include "mp3.h"
+          #include "aac.h"
+          int main() { return 0; }
+          EOF
+
+  rust:
+    name: Rust (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+
+      - name: Unit tests and doctests
+        run: cargo test
+
+      - name: Rustdoc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --no-deps
+
+  fuzz:
+    name: ASan + UBSan Fuzz Smoke (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang (Linux)
+        if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y clang
+
+      - name: Run standalone ASan + UBSan fuzzers
+        run: make BUILD_DIR=build-fuzz FUZZ_CC=clang FUZZ_ITERS=50000 fuzz
+
+      - name: Verify libFuzzer entry points compile cleanly
+        run: |
+          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c fuzz/fuzz_mp3.c -o build-fuzz/fuzz_mp3_lf.o
+          clang -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -Iinclude -c fuzz/fuzz_aac.c -o build-fuzz/fuzz_aac_lf.o
+
+  tables:
+    name: Verify Generated Tables
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check src/aac_tables.h matches scripts/gen_aac_tables.py
+        run: |
+          python3 scripts/gen_aac_tables.py /tmp/aac_tables.h
+          diff -u src/aac_tables.h /tmp/aac_tables.h
