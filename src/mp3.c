@@ -449,10 +449,14 @@ static void mp3_decode_scalefactors(const uint8_t *hdr, uint8_t *ist_pos, struct
     if (gr->n_short_sfb != 0u) {
         uint32_t sh = 3u - scf_shift;
         uint32_t base = (uint32_t)gr->n_long_sfb;
-        for (i = 0u; i < (uint32_t)gr->n_short_sfb; i += 3u) {
-            iscf[base + i + 0u] = (uint8_t)(iscf[base + i + 0u] + (gr->subblock_gain[0] << sh));
-            iscf[base + i + 1u] = (uint8_t)(iscf[base + i + 1u] + (gr->subblock_gain[1] << sh));
-            iscf[base + i + 2u] = (uint8_t)(iscf[base + i + 2u] + (gr->subblock_gain[2] << sh));
+        uint32_t end = base + (uint32_t)gr->n_short_sfb;
+        if (end > sizeof(iscf)) {
+            end = (uint32_t)sizeof(iscf);
+        }
+        for (i = base; i + 2u < end; i += 3u) {
+            iscf[i + 0u] = (uint8_t)(iscf[i + 0u] + (gr->subblock_gain[0] << sh));
+            iscf[i + 1u] = (uint8_t)(iscf[i + 1u] + (gr->subblock_gain[1] << sh));
+            iscf[i + 2u] = (uint8_t)(iscf[i + 2u] + (gr->subblock_gain[2] << sh));
         }
     } else if (gr->preflag != 0u) {
         MPEG_CONST_SECTION(MPEG_MP3_CONST_SECTION)
